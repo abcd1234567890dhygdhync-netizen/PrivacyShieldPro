@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">درع الخصوصية برو</string>
+    <string name="app_subtitle">حماية مزدوجة • نافذة متحركة • إخفاء طوارئ</string>
+    <string name="tile_shield">درع الخصوصية</string>
+    <string name="tile_panic">تعتيم طوارئ</string>
+    <string name="notif_channel_name">درع الخصوصية برو</string>
+    <string name="notif_channel_desc">التحكم السريع بالدرع وتعتيم الطوارئ</string>
+    <string name="notif_title_active">درع الخصوصية برو يعمل الآن</string>
+    <string name="notif_text_active">لمسة للتحكم • استخدم زر الطوارئ عند الحاجة</string>
+    <string name="notif_title_paused">الدرع متوقف مؤقتًا</string>
+    <string name="notif_text_paused">اضغط "إظهار" لاستعادة الحماية فورًا</string>
+    <string name="notif_title_panic">وضع تعتيم الطوارئ مفعّل</string>
+    <string name="notif_text_panic">اضغط مرتين على الشاشة السوداء للعودة</string>
+    <string name="action_pause">إخفاء</string>
+    <string name="action_resume">إظهار</string>
+    <string name="action_panic">طوارئ</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="toast_paused">تم إيقاف الدرع مؤقتًا</string>
+    <string name="toast_resumed">تم تشغيل الدرع</string>
+    <string name="toast_panic_off">تم إنهاء وضع الطوارئ</string>
+    <string name="toast_vault_cleared">تم مسح المفكرة السرية</string>
+    <string name="toast_vault_saved">تم الحفظ بأمان على جهازك</string>
+    <string name="disclaimer">ملاحظة صريحة: الفلتر البرمجي يعتم الجوانب ويكسر وضوح الحروف ويخفض إضاءة الشاشة بشكل فعّال لإصعاب القراءة من الجنب، لكنه لا يغيّر زاوية الزجاج الفيزيائية مثل الإسكرينة الأصلية. كذلك ميزة منع لقطات الشاشة (FLAG_SECURE) تعمل داخل المفكرة السرية والتطبيق فقط حسب قيود أندرويد.</string>
+</resources>

@@ -1,0 +1,6 @@
+build/
+*.jks
+*.keystore
+*.idsig
+.DS_Store
+PrivacyShieldPro-v2.0.apk

@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main"
+    android:layoutDirection="rtl"
+    android:orientation="vertical">
+
+    <!-- Scrollable Content Area -->
+    <ScrollView
+        android:id="@+id/content_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/content_inner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="18dp">
+
+            <!-- Shared Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/app_name"
+                            android:textColor="@color/text_primary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp"
+                            android:text="PRO"
+                            android:textColor="@color/accent_cyan"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/app_subtitle"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_status_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:text="متوقف"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Permission Warning Card (auto-hidden when granted) -->
+            <LinearLayout
+                android:id="@+id/card_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_card_warning"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="صلاحية الظهور فوق التطبيقات مطلوبة"
+                    android:textColor="@color/accent_amber"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="لتشغيل الدرع المزدوج وتعتيم الطوارئ فوق كل التطبيقات، اسمح للتطبيق بالظهور فوق التطبيقات الأخرى."
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btn_grant_perm"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_perm_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="تفعيل الصلاحية الآن"
+                    android:textColor="#FF111827"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Persistent Live Preview Card (visible on Home & Tune tabs) -->
+            <LinearLayout
+                android:id="@+id/card_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="معاينة مباشرة للدرع"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btn_angle_front"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_chip_selected"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="أمامك 0°"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btn_angle_side"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:background="@drawable/bg_chip"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="من الجنب 45°"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <com.privacyshield.pro.ProPreviewView
+                    android:id="@+id/preview_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="190dp" />
+            </LinearLayout>
+
+            <!-- TAB 1: HOME -->
+            <LinearLayout
+                android:id="@+id/tab_home"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Primary Shield Power + Panic Blackout -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btn_power"
+                        android:layout_width="0dp"
+                        android:layout_height="62dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_power_on"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_power" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_power_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="تشغيل الدرع المزدوج"
+                                android:textColor="#FFFFFFFF"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_power_hint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="حماية فوق كل التطبيقات بضغطة واحدة"
+                                android:textColor="#DDFFFFFF"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btn_panic"
+                        android:layout_width="86dp"
+                        android:layout_height="62dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_panic"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="طوارئ"
+                            android:textColor="@color/accent_rose"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="تعتيم أسود"
+                            android:textColor="#BBF43F5E"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Active quick pause banner -->
+                <LinearLayout
+                    android:id="@+id/row_quick_pause"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@drawable/bg_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_quick_pause"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="إخفاء مؤقت بدون إيقاف الخدمة"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 6 Pro Profiles -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="أوضاع حماية جاهزة"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/prof_0" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="مواصلات قصوى" />
+                        <TextView android:id="@+id/prof_1" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="كافيه ومكتب" />
+                        <TextView android:id="@+id/prof_2" style="@style/ProChip" android:text="بنك / OTP" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/prof_3" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="خفي ليلي" />
+                        <TextView android:id="@+id/prof_4" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="درع الكيبورد" />
+                        <TextView android:id="@+id/prof_5" style="@style/ProChip" android:text="تعتيم كامل" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Quick Feature Highlights Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="اختصارات سريعة"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="5dp"
+                        android:text="• لمسة على الزر العائم = إخفاء / إظهار فوري\n• لمستين على الزر العائم = تعتيم طوارئ أسود كامل\n• ضغطة مطولة = فتح إعدادات الدرع\n• اسحب المقبض الجانبي لتحريك النافذة الشفافة فوق أي سطر\n• أيقونتان في الإعدادات السريعة فوق: درع الخصوصية + طوارئ"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 2: TUNE -->
+            <LinearLayout
+                android:id="@+id/tab_tune"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- 6 Filter Modes -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="شكل الدرع"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/mode_0" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="جوانب ذكية" />
+                        <TextView android:id="@+id/mode_1" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="شريط متحرك" />
+                        <TextView android:id="@+id/mode_2" style="@style/ProChip" android:text="دائرة تركيز" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/mode_3" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="شبكة مزدوجة" />
+                        <TextView android:id="@+id/mode_4" style="@style/ProChip" android:layout_marginEnd="6dp" android:text="درع الكيبورد" />
+                        <TextView android:id="@+id/mode_5" style="@style/ProChip" android:text="تعتيم شامل" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Optical Pattern Selector -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="نمط الكسر البصري (فوق الستار)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/pat_0" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="بدون" />
+                        <TextView android:id="@+id/pat_1" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="رأسي" />
+                        <TextView android:id="@+id/pat_2" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="مائل" />
+                        <TextView android:id="@+id/pat_3" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="مربعات" />
+                        <TextView android:id="@+id/pat_4" style="@style/ProChip" android:text="تحبيب" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Sliders Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- Opacity -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="شدة التعتيم الأساسي" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_opacity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="84%" android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <SeekBar android:id="@+id/sb_opacity" style="@style/ProSlider" android:layout_marginBottom="10dp" android:max="88" android:progress="74" />
+
+                    <!-- Width -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:id="@+id/tv_width_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="عرض التعتيم من كل جنب" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_width" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="30%" android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <SeekBar android:id="@+id/sb_width" style="@style/ProSlider" android:layout_marginBottom="10dp" android:max="38" android:progress="22" />
+
+                    <!-- Softness -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="نعومة الحواف" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_softness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="50%" android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <SeekBar android:id="@+id/sb_softness" style="@style/ProSlider" android:layout_marginBottom="10dp" android:max="100" android:progress="50" />
+
+                    <!-- Extra Global Dim (Night Armor) -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="تعتيم السطوع العام (خفض تسرب الإضاءة)" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_dim" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10%" android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <SeekBar android:id="@+id/sb_dim" style="@style/ProSlider" android:layout_marginBottom="10dp" android:max="65" android:progress="10" />
+
+                    <!-- Pattern Strength -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="قوة خطوط الشبكة البصرية" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_pat_strength" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="65%" android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <SeekBar android:id="@+id/sb_pat_strength" style="@style/ProSlider" android:layout_marginBottom="10dp" android:max="85" android:progress="50" />
+
+                    <!-- Window Position -->
+                    <LinearLayout android:id="@+id/group_pos" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="موضع النافذة / الدائرة" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tv_pos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="52%" android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <SeekBar android:id="@+id/sb_pos" style="@style/ProSlider" android:max="80" android:progress="42" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Color Tint Swatches -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="لون الدرع"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/col_0" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="OLED" />
+                        <TextView android:id="@+id/col_1" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="كحلي" />
+                        <TextView android:id="@+id/col_2" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="فحمي" />
+                        <TextView android:id="@+id/col_3" style="@style/ProChip" android:layout_marginEnd="5dp" android:text="كهرماني" />
+                        <TextView android:id="@+id/col_4" style="@style/ProChip" android:text="زمردي" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 3: TOOLS & VAULT -->
+            <LinearLayout
+                android:id="@+id/tab_tools"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Secure Anti-Screenshot Note Vault -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="المفكرة السرية (ضد التصوير)"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp"
+                            android:text="FLAG_SECURE"
+                            android:textColor="@color/accent_emerald"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="احفظ أكوادك أو ملاحظاتك السرية هنا محليًا فقط — محمية ضد لقطات الشاشة وتسجيل الشاشة داخل التطبيق."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/et_vault"
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:background="@drawable/bg_input"
+                        android:gravity="top|start"
+                        android:hint="اكتب أي ملاحظة سرية أو رقم سري هنا..."
+                        android:padding="12dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btn_vault_save"
+                            style="@style/ProChip"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_chip_selected"
+                            android:text="حفظ محليًا"
+                            android:textColor="@color/accent_cyan" />
+
+                        <TextView
+                            android:id="@+id/btn_vault_clear"
+                            style="@style/ProChip"
+                            android:background="@drawable/bg_panic"
+                            android:text="مسح فوري"
+                            android:textColor="@color/accent_rose" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Advanced Settings -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="إعدادات الدرع المتقدمة"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Smart Bubble -->
+                    <LinearLayout android:id="@+id/row_bubble" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="10dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الزر العائم الذكي" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="لمسة إخفاء • لمستين طوارئ أسود • مطول للإعدادات" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/sw_bubble" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" />
+
+                    <!-- Peek Handle -->
+                    <LinearLayout android:id="@+id/row_handle" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10dp" android:paddingBottom="10dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مقبض تحريك النافذة الشفافة" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="اسحب لأعلى وأسفل في وضع الشريط أو الدائرة" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/sw_handle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" />
+
+                    <!-- Safe Touch -->
+                    <LinearLayout android:id="@+id/row_safe" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10dp" android:paddingBottom="10dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="حماية اللمس السلس (أندرويد 12+)" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="يضمن عدم حظر لمس الكيبورد والأزرار الجانبية" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/sw_safe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" />
+
+                    <!-- In-app Anti Screenshot -->
+                    <LinearLayout android:id="@+id/row_secure" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10dp" android:paddingBottom="10dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="منع لقطات الشاشة داخل التطبيق" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="يحظر السكرين شوت والتسجيل داخل المفكرة والإعدادات" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/sw_secure" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" />
+
+                    <!-- Auto Boot -->
+                    <LinearLayout android:id="@+id/row_boot" android:layout_width="match_parent" android:layout_height="wrap_content" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10dp" android:paddingBottom="4dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="التشغيل التلقائي بعد إعادة تشغيل الهاتف" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="يعيد تشغيل الدرع تلقائيًا لو كان مفعّلًا قبل الإغلاق" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                        </LinearLayout>
+                        <Switch android:id="@+id/sw_boot" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Honest Disclaimer -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="13dp"
+                    android:text="@string/disclaimer"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Sleek Bottom Navigation Bar -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:background="@color/bg_nav"
+        android:orientation="horizontal"
+        android:elevation="12dp">
+
+        <LinearLayout android:id="@+id/nav_home" style="@style/NavTab">
+            <ImageView android:id="@+id/nav_home_icon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_shield_cyan" />
+            <TextView android:id="@+id/nav_home_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="الرئيسية" android:textColor="@color/accent_cyan" android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/nav_tune" style="@style/NavTab">
+            <ImageView android:id="@+id/nav_tune_icon" android:layout_width="22dp" android:layout_height="22dp" android:alpha="0.55" android:src="@drawable/ic_tune" />
+            <TextView android:id="@+id/nav_tune_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="تخصيص" android:textColor="@color/text_muted" android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/nav_tools" style="@style/NavTab">
+            <ImageView android:id="@+id/nav_tools_icon" android:layout_width="22dp" android:layout_height="22dp" android:alpha="0.55" android:src="@drawable/ic_lock" />
+            <TextView android:id="@+id/nav_tools_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="الأدوات" android:textColor="@color/text_muted" android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

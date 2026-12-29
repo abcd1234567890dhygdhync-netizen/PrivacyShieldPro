@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Outer glowing armored shield -->
+    <path android:fillColor="#FF0D1426"
+        android:strokeColor="#FF22D3EE"
+        android:strokeWidth="3.5"
+        android:pathData="M54,20 L80,31 L80,55 C80,71 68.5,83.5 54,88 C39.5,83.5 28,71 28,55 L28,31 Z" />
+    <!-- Inner indigo armored fill -->
+    <path android:fillColor="#AA4F46E5"
+        android:pathData="M54,25 L75,34 L75,54 C75,67 65.5,78 54,82 C42.5,78 33,67 33,54 L33,34 Z" />
+    <!-- Dark vertical louver curtains inside shield -->
+    <path android:fillColor="#DD050811"
+        android:pathData="M34,35 L47,35 L47,76 C40,71 34,63 34,54 Z" />
+    <path android:fillColor="#DD050811"
+        android:pathData="M61,35 L74,35 L74,54 C74,63 68,71 61,76 Z" />
+    <!-- Luminous central narrow viewing slit -->
+    <path android:fillColor="#FF22D3EE"
+        android:pathData="M51,33 L57,33 L57,76 L51,76 Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M54,48 A3.2,3.2 0 1,1 53.99,48 Z" />
+    <!-- Diagonal louver accent bars -->
+    <path android:strokeColor="#6622D3EE" android:strokeWidth="1.5"
+        android:pathData="M37,42 L45,42 M37,49 L45,49 M37,56 L45,56 M63,42 L71,42 M63,49 L71,49 M63,56 L71,56" />
+</vector>
